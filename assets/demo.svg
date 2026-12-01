@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="480" viewBox="0 0 920 480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="920" height="480" rx="14" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="20" y="18" width="880" height="444" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.2"/>
+    <rect x="20" y="18" width="880" height="34" rx="12" fill="#161b22"/>
+    <rect x="20" y="40" width="880" height="12" fill="#161b22"/>
+    <circle cx="44" cy="35" r="6" fill="#ff5f56"/>
+    <circle cx="64" cy="35" r="6" fill="#ffbd2e"/>
+    <circle cx="84" cy="35" r="6" fill="#27c93f"/>
+    <text x="460" y="40" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">loglens examples/sample.jsonl --follow</text>
+  </g>
+
+  <!-- Top Overview Box -->
+  <rect x="34" y="62" width="852" height="44" rx="4" fill="none" stroke="#484f58" stroke-width="1"/>
+  <rect x="46" y="55" width="76" height="14" fill="#0d1117"/>
+  <text x="52" y="66" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11.5">Overview</text>
+  <rect x="46" y="75" width="74" height="20" rx="2" fill="#39c5cf"/>
+  <text x="54" y="89" fill="#0d1117" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold">loglens</text>
+  <text x="132" y="89" fill="#c9d1d9" font-family="ui-monospace, monospace" font-size="12.5">examples/sample.jsonl  |  </text>
+  <text x="346" y="89" fill="#ffffff" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold">Shown: 10/10</text>
+  <text x="448" y="89" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12.5">|</text>
+  <text x="464" y="89" fill="#f85149" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold">ERR:2</text>
+  <text x="514" y="89" fill="#d29922" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold">WRN:2</text>
+  <text x="564" y="89" fill="#3fb950" font-family="ui-monospace, monospace" font-size="12.5">INF:4</text>
+  <text x="614" y="89" fill="#39c5cf" font-family="ui-monospace, monospace" font-size="12.5">DBG:2</text>
+  <text x="666" y="89" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12.5">| Filter:</text>
+  <text x="738" y="89" fill="#d2a8ff" font-family="ui-monospace, monospace" font-size="12.5" font-weight="bold">ALL</text>
+  <rect x="782" y="75" width="66" height="20" rx="2" fill="#3fb950"/>
+  <text x="790" y="89" fill="#0d1117" font-family="ui-monospace, monospace" font-size="12" font-weight="bold">FOLLOW</text>
+
+  <!-- Left Table Pane -->
+  <rect x="34" y="114" width="536" height="292" rx="4" fill="none" stroke="#484f58" stroke-width="1"/>
+  <rect x="46" y="107" width="92" height="14" fill="#0d1117"/>
+  <text x="52" y="118" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11.5">Log Entries</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+    <text x="56" y="138" fill="#39c5cf" font-weight="bold">#</text>
+    <text x="84" y="138" fill="#39c5cf" font-weight="bold">Time</text>
+    <text x="174" y="138" fill="#39c5cf" font-weight="bold">Level</text>
+    <text x="234" y="138" fill="#39c5cf" font-weight="bold">Source</text>
+    <text x="336" y="138" fill="#39c5cf" font-weight="bold">Message</text>
+
+    <text x="56" y="164" fill="#6e7681">1</text>
+    <text x="84" y="164" fill="#8b949e">10:00:01Z</text>
+    <text x="174" y="164" fill="#3fb950">INFO</text>
+    <text x="234" y="164" fill="#58a6ff">gateway</text>
+    <text x="336" y="164" fill="#e6edf3">HTTP server listening on 0.0.0.0</text>
+
+    <text x="56" y="188" fill="#6e7681">2</text>
+    <text x="84" y="188" fill="#8b949e">10:00:04Z</text>
+    <text x="174" y="188" fill="#39c5cf">DEBUG</text>
+    <text x="234" y="188" fill="#58a6ff">db-pool</text>
+    <text x="336" y="188" fill="#e6edf3">Initialized 16 PostgreSQL conns</text>
+
+    <text x="56" y="212" fill="#6e7681">3</text>
+    <text x="84" y="212" fill="#8b949e">10:00:12Z</text>
+    <text x="174" y="212" fill="#3fb950">INFO</text>
+    <text x="234" y="212" fill="#58a6ff">auth</text>
+    <text x="336" y="212" fill="#e6edf3">User signed in successfully</text>
+
+    <text x="56" y="236" fill="#6e7681">4</text>
+    <text x="84" y="236" fill="#8b949e">10:00:18Z</text>
+    <text x="174" y="236" fill="#d29922" font-weight="bold">WARN</text>
+    <text x="234" y="236" fill="#58a6ff">rate-limiter</text>
+    <text x="336" y="236" fill="#e6edf3">Client approaching rate limit</text>
+
+    <!-- Selected Row -->
+    <rect x="40" y="246" width="524" height="22" rx="2" fill="#21262d"/>
+    <text x="44" y="261" fill="#ffffff" font-weight="bold">▶ 5</text>
+    <text x="84" y="261" fill="#c9d1d9" font-weight="bold">10:00:25Z</text>
+    <text x="174" y="261" fill="#f85149" font-weight="bold">ERROR</text>
+    <text x="234" y="261" fill="#79c0ff" font-weight="bold">payments</text>
+    <text x="336" y="261" fill="#ffffff" font-weight="bold">Stripe webhook signature failed</text>
+
+    <text x="56" y="286" fill="#6e7681">6</text>
+    <text x="84" y="286" fill="#8b949e">10:00:31Z</text>
+    <text x="174" y="286" fill="#3fb950">INFO</text>
+    <text x="234" y="286" fill="#58a6ff">worker</text>
+    <text x="336" y="286" fill="#e6edf3">Processed email notification job</text>
+
+    <text x="56" y="310" fill="#6e7681">7</text>
+    <text x="84" y="310" fill="#8b949e">10:00:44Z</text>
+    <text x="174" y="310" fill="#f85149" font-weight="bold">ERROR</text>
+    <text x="234" y="310" fill="#58a6ff">db-pool</text>
+    <text x="336" y="310" fill="#e6edf3">Query timeout exceeded (5000ms)</text>
+
+    <text x="56" y="334" fill="#6e7681">8</text>
+    <text x="84" y="334" fill="#8b949e">10:00:52Z</text>
+    <text x="174" y="334" fill="#d29922" font-weight="bold">WARN</text>
+    <text x="234" y="334" fill="#58a6ff">cache</text>
+    <text x="336" y="334" fill="#e6edf3">Redis memory usage above 80%</text>
+
+    <text x="56" y="358" fill="#6e7681">9</text>
+    <text x="84" y="358" fill="#8b949e">10:01:03Z</text>
+    <text x="174" y="358" fill="#39c5cf">DEBUG</text>
+    <text x="234" y="358" fill="#58a6ff">gateway</text>
+    <text x="336" y="358" fill="#e6edf3">Healthcheck OK (/healthz 200)</text>
+
+    <text x="50" y="382" fill="#6e7681">10</text>
+    <text x="84" y="382" fill="#8b949e">10:01:15Z</text>
+    <text x="174" y="382" fill="#3fb950">INFO</text>
+    <text x="234" y="382" fill="#58a6ff">scheduler</text>
+    <text x="336" y="382" fill="#e6edf3">Completed nightly aggregation</text>
+  </g>
+
+  <!-- Right JSON Inspector Pane -->
+  <rect x="578" y="114" width="308" height="292" rx="4" fill="none" stroke="#484f58" stroke-width="1"/>
+  <rect x="590" y="107" width="180" height="14" fill="#0d1117"/>
+  <text x="596" y="118" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11.5">Inspector (J/K scroll, d)</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+    <text x="592" y="142" fill="#c9d1d9">{</text>
+    <text x="606" y="164" fill="#79c0ff">"level"<tspan fill="#c9d1d9">: </tspan><tspan fill="#f85149">"error"</tspan><tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="186" fill="#79c0ff">"message"<tspan fill="#c9d1d9">: </tspan><tspan fill="#a5d6ff">"Stripe webhook</tspan></text>
+    <text x="614" y="206" fill="#a5d6ff">signature verification</text>
+    <text x="614" y="226" fill="#a5d6ff">failed"<tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="248" fill="#79c0ff">"retry"<tspan fill="#c9d1d9">: </tspan><tspan fill="#ffa657">false</tspan><tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="270" fill="#79c0ff">"service"<tspan fill="#c9d1d9">: </tspan><tspan fill="#a5d6ff">"payments"</tspan><tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="292" fill="#79c0ff">"status"<tspan fill="#c9d1d9">: </tspan><tspan fill="#79c0ff">401</tspan><tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="314" fill="#79c0ff">"timestamp"<tspan fill="#c9d1d9">: </tspan><tspan fill="#a5d6ff">"2026-12-01</tspan></text>
+    <text x="614" y="334" fill="#a5d6ff">T10:00:25Z"<tspan fill="#c9d1d9">,</tspan></text>
+    <text x="606" y="356" fill="#79c0ff">"webhook_id"<tspan fill="#c9d1d9">: </tspan><tspan fill="#a5d6ff">"wh_9921"</tspan></text>
+    <text x="592" y="378" fill="#c9d1d9">}</text>
+  </g>
+
+  <!-- Footer Keybindings -->
+  <rect x="34" y="414" width="852" height="36" rx="4" fill="none" stroke="#484f58" stroke-width="1"/>
+  <rect x="46" y="407" width="86" height="14" fill="#0d1117"/>
+  <text x="52" y="418" fill="#8b949e" font-family="ui-monospace, monospace" font-size="11.5">Keybindings</text>
+  <text x="48" y="437" font-family="ui-monospace, monospace" font-size="12">
+    <tspan fill="#39c5cf">j/k</tspan><tspan fill="#8b949e"> move   </tspan>
+    <tspan fill="#39c5cf">/</tspan><tspan fill="#8b949e"> search   </tspan>
+    <tspan fill="#39c5cf">f</tspan><tspan fill="#8b949e"> level   </tspan>
+    <tspan fill="#39c5cf">F</tspan><tspan fill="#8b949e"> follow   </tspan>
+    <tspan fill="#39c5cf">c</tspan><tspan fill="#8b949e"> clear   </tspan>
+    <tspan fill="#39c5cf">d</tspan><tspan fill="#8b949e"> detail   </tspan>
+    <tspan fill="#39c5cf">g/G</tspan><tspan fill="#8b949e"> top/end   </tspan>
+    <tspan fill="#39c5cf">q</tspan><tspan fill="#8b949e"> quit</tspan>
+  </text>
+</svg>
