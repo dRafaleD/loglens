@@ -14,7 +14,9 @@ An interactive terminal (TUI) viewer for JSONL, NDJSON, and structured log files
 - **Live search (`/`):** Filter entries interactively across messages, services, and raw JSON fields
 - **Level filtering (`f`):** Cycle through `ALL → ERROR → WARN → INFO → DEBUG`
 - **JSON Inspector pane (`d`):** View pretty-printed JSON for the selected entry with scroll support (`J`/`K`)
+- **Bookmarks & export (`m`, `b`, `e`):** Bookmark key rows (`★`), filter bookmarked entries, and export filtered logs to `loglens-export.jsonl`
 - **Live tailing (`--follow` / `F`):** Watch growing log files in real time like `tail -f` with auto-scroll
+- **Startup CLI filters:** Pre-filter on launch using `--level error` and `--search timeout`
 - **Plain-text fallback:** Works seamlessly on mixed JSONL and plain-text `.log` files
 
 ## Installation
@@ -39,6 +41,9 @@ cargo run -- examples/sample.jsonl
 
 # Watch a live log file in real time
 loglens --follow /path/to/app.jsonl
+
+# Open pre-filtered to ERROR entries matching "timeout"
+loglens examples/sample.jsonl --level error --search timeout
 ```
 
 ## Keybindings
@@ -52,6 +57,9 @@ loglens --follow /path/to/app.jsonl
 | `/` | Live search mode |
 | `f` | Cycle log level filter |
 | `F` | Toggle live follow mode |
+| `m` | Bookmark / unbookmark selected row (`★`) |
+| `b` | Toggle bookmarked-only filter |
+| `e` | Export filtered entries to `loglens-export.jsonl` |
 | `c` | Clear active search & level filters |
 | `d` | Toggle JSON inspector pane |
 | `J` / `K` | Scroll inspector pane down / up |

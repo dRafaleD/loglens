@@ -9,7 +9,7 @@ use crossterm::{
     execute,
     terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen},
 };
-use parser::{load_log_file, read_new_entries};
+use parser::{load_log_file, read_new_entries, LogLevel};
 use ratatui::{backend::CrosstermBackend, Terminal};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -29,6 +29,14 @@ struct Cli {
     /// Follow file changes in real time (like `tail -f`)
     #[arg(short, long)]
     follow: bool,
+
+    /// Initial log level filter (error, warn, info, debug, trace)
+    #[arg(short, long)]
+    level: Option<String>,
+
+    /// Initial search query filter
+    #[arg(short, long)]
+    search: Option<String>,
 }
 
 fn run_tui(app: &mut App, path: &Path, mut offset: u64) -> io::Result<()> {
@@ -135,6 +143,19 @@ fn main() -> ExitCode {
 
     let filename = cli.file.display().to_string();
     let mut app = App::new(filename, entries, cli.follow);
+
+    if let Some(level_str) = cli.level {
+        let parsed = LogLevel::from_str_loose(&level_str);
+        if parsed != LogLevel::Unknown {
+            app.level_filter = Some(parsed);
+        }
+    }
+    if let Some(query) = cli.search {
+        app.search_query = query;
+    }
+    if app.level_filter.is_some() || !app.search_query.is_empty() {
+        app.apply_filter();
+    }
 
     if let Err(e) = run_tui(&mut app, &cli.file, offset) {
         eprintln!("terminal error: {}", e);
