@@ -114,8 +114,20 @@ fn draw_table(frame: &mut Frame, app: &mut App, area: ratatui::layout::Rect) {
             LogLevel::Unknown => Style::default().fg(Color::Gray),
         };
 
+        let marker = if app.bookmarks.contains(&idx) {
+            format!("★{}", entry.line_number)
+        } else {
+            entry.line_number.to_string()
+        };
+
         Row::new(vec![
-            Cell::from(entry.line_number.to_string()).style(Style::default().fg(Color::DarkGray)),
+            Cell::from(marker).style(if app.bookmarks.contains(&idx) {
+                Style::default()
+                    .fg(Color::Yellow)
+                    .add_modifier(Modifier::BOLD)
+            } else {
+                Style::default().fg(Color::DarkGray)
+            }),
             Cell::from(entry.timestamp.clone()).style(Style::default().fg(Color::Gray)),
             Cell::from(entry.level.as_str()).style(level_style),
             Cell::from(entry.source.clone()).style(Style::default().fg(Color::Blue)),
@@ -182,24 +194,32 @@ fn draw_footer(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
             } else {
                 format!("  |  Search: \"{}\"", app.search_query)
             };
+            let status_badge = app
+                .status_message
+                .as_ref()
+                .map(|m| format!("  |  {}", m))
+                .unwrap_or_default();
             (
                 "Keybindings",
                 Line::from(vec![
                     Span::styled("j/k", Style::default().fg(Color::Cyan)),
-                    Span::raw(" move  "),
+                    Span::raw(" move "),
                     Span::styled("/", Style::default().fg(Color::Cyan)),
-                    Span::raw(" search  "),
+                    Span::raw(" search "),
                     Span::styled("f", Style::default().fg(Color::Cyan)),
-                    Span::raw(" level  "),
-                    Span::styled("c", Style::default().fg(Color::Cyan)),
-                    Span::raw(" clear  "),
+                    Span::raw(" level "),
+                    Span::styled("m/b", Style::default().fg(Color::Cyan)),
+                    Span::raw(" mark/only "),
+                    Span::styled("e", Style::default().fg(Color::Cyan)),
+                    Span::raw(" export "),
+                    Span::styled("F", Style::default().fg(Color::Cyan)),
+                    Span::raw(" follow "),
                     Span::styled("d", Style::default().fg(Color::Cyan)),
-                    Span::raw(" detail  "),
-                    Span::styled("g/G", Style::default().fg(Color::Cyan)),
-                    Span::raw(" top/end  "),
+                    Span::raw(" detail "),
                     Span::styled("q", Style::default().fg(Color::Cyan)),
                     Span::raw(" quit"),
                     Span::styled(search_badge, Style::default().fg(Color::Yellow)),
+                    Span::styled(status_badge, Style::default().fg(Color::Green)),
                 ]),
             )
         }

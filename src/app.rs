@@ -1,5 +1,9 @@
 use crate::parser::{LogEntry, LogLevel};
 use ratatui::widgets::TableState;
+use std::collections::HashSet;
+use std::fs::File;
+use std::io::Write;
+use std::path::Path;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InputMode {
@@ -27,6 +31,9 @@ pub struct App {
     pub detail_scroll: u16,
     pub counts: LevelCounts,
     pub follow: bool,
+    pub bookmarks: HashSet<usize>,
+    pub bookmarks_only: bool,
+    pub status_message: Option<String>,
 }
 
 impl App {
@@ -61,6 +68,9 @@ impl App {
             detail_scroll: 0,
             counts,
             follow,
+            bookmarks: HashSet::new(),
+            bookmarks_only: false,
+            status_message: None,
         }
     }
 
@@ -77,7 +87,7 @@ impl App {
                 LogLevel::Unknown => {}
             }
             let idx = self.entries.len();
-            let matches = self.matches_filter(&e);
+            let matches = self.matches_filter(idx, &e);
             self.entries.push(e);
             if matches {
                 self.filtered.push(idx);
@@ -90,7 +100,10 @@ impl App {
         }
     }
 
-    fn matches_filter(&self, e: &LogEntry) -> bool {
+    fn matches_filter(&self, idx: usize, e: &LogEntry) -> bool {
+        if self.bookmarks_only && !self.bookmarks.contains(&idx) {
+            return false;
+        }
         let query = self.search_query.to_lowercase();
         let level_ok = match self.level_filter {
             Some(lvl) => e.level == lvl,
@@ -104,22 +117,11 @@ impl App {
     }
 
     pub fn apply_filter(&mut self) {
-        let query = self.search_query.to_lowercase();
         self.filtered = self
             .entries
             .iter()
             .enumerate()
-            .filter(|(_, e)| {
-                let level_ok = match self.level_filter {
-                    Some(lvl) => e.level == lvl,
-                    None => true,
-                };
-                let query_ok = query.is_empty()
-                    || e.message.to_lowercase().contains(&query)
-                    || e.source.to_lowercase().contains(&query)
-                    || e.raw.to_lowercase().contains(&query);
-                level_ok && query_ok
-            })
+            .filter(|(i, e)| self.matches_filter(*i, e))
             .map(|(i, _)| i)
             .collect();
 
@@ -129,6 +131,42 @@ impl App {
             self.table_state.select(Some(0));
         }
         self.detail_scroll = 0;
+    }
+
+    pub fn toggle_bookmark(&mut self) {
+        if let Some(sel) = self.table_state.selected() {
+            if let Some(&entry_idx) = self.filtered.get(sel) {
+                if !self.bookmarks.remove(&entry_idx) {
+                    self.bookmarks.insert(entry_idx);
+                }
+                if self.bookmarks_only {
+                    self.apply_filter();
+                }
+            }
+        }
+    }
+
+    pub fn toggle_bookmarks_only(&mut self) {
+        self.bookmarks_only = !self.bookmarks_only;
+        self.apply_filter();
+    }
+
+    pub fn export_filtered(&mut self, output_path: &Path) -> Result<usize, String> {
+        let mut file = File::create(output_path)
+            .map_err(|e| format!("Failed to create '{}': {}", output_path.display(), e))?;
+        let mut count = 0usize;
+        for &idx in &self.filtered {
+            if let Some(entry) = self.entries.get(idx) {
+                writeln!(file, "{}", entry.raw).map_err(|e| format!("Write error: {}", e))?;
+                count += 1;
+            }
+        }
+        self.status_message = Some(format!(
+            "Exported {} entries to {}",
+            count,
+            output_path.display()
+        ));
+        Ok(count)
     }
 
     pub fn selected_entry(&self) -> Option<&LogEntry> {
@@ -209,6 +247,8 @@ impl App {
     pub fn clear_filters(&mut self) {
         self.search_query.clear();
         self.level_filter = None;
+        self.bookmarks_only = false;
+        self.status_message = None;
         self.apply_filter();
     }
 }
@@ -247,5 +287,19 @@ mod tests {
         app.apply_filter();
         assert_eq!(app.filtered.len(), 1);
         assert_eq!(app.selected_entry().unwrap().source, "api");
+    }
+
+    #[test]
+    fn bookmarks_filter_selected_rows() {
+        let entries = vec![
+            parse_line(1, r#"{"level":"info","message":"one"}"#),
+            parse_line(2, r#"{"level":"error","message":"two"}"#),
+        ];
+        let mut app = App::new("test.jsonl".to_string(), entries, false);
+        app.next();
+        app.toggle_bookmark();
+        app.toggle_bookmarks_only();
+        assert_eq!(app.filtered.len(), 1);
+        assert_eq!(app.selected_entry().unwrap().message, "two");
     }
 }

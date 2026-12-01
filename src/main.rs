@@ -103,6 +103,14 @@ fn event_loop(
                     KeyCode::Char('/') => app.input_mode = InputMode::Searching,
                     KeyCode::Char('f') => app.cycle_level_filter(),
                     KeyCode::Char('F') => app.follow = !app.follow,
+                    KeyCode::Char('m') => app.toggle_bookmark(),
+                    KeyCode::Char('b') => app.toggle_bookmarks_only(),
+                    KeyCode::Char('e') => {
+                        let out = Path::new("loglens-export.jsonl");
+                        if let Err(err) = app.export_filtered(out) {
+                            app.status_message = Some(err);
+                        }
+                    }
                     KeyCode::Char('c') => app.clear_filters(),
                     KeyCode::Char('d') => app.show_detail = !app.show_detail,
                     KeyCode::Char('J') => app.detail_scroll = app.detail_scroll.saturating_add(1),
